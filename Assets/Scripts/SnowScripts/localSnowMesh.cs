@@ -27,7 +27,6 @@ public class LocalSnowMesh : MonoBehaviour
         float snappedZ =
             Mathf.Floor(targetPos.z / gridSnapSize)
             * gridSnapSize;
-        
 
         float y = 0f;
 
@@ -43,7 +42,7 @@ public class LocalSnowMesh : MonoBehaviour
 
         transform.position = new Vector3(
             targetPos.x,
-            y + meshHeightOffset,
+            targetPos.y + meshHeightOffset,
             targetPos.z
         );
     }

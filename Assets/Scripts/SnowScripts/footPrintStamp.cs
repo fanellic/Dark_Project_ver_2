@@ -20,82 +20,88 @@ public class footPrintStamp : MonoBehaviour
 
     Vector3 lastPosition;
 
-    float cooldownTimer;
+    //float cooldownTimer;
 
-    bool planted;
+    private bool planted;
+
+    private bool standStill;
+
+    private float prevVelocityMagnitude;
+
+    public float footHitMaxDistance = .5f;
+    public float toeHitMaxDistance = .25f;
+
+    public float footRealMaxDistance = .05f;
+    public float toeRealMaxDistance = .025f;
+
+    public JennyController jennyController;
 
     void Start()
     {
+        prevVelocityMagnitude = 0;
         lastPosition = transform.position;
 
         footprintRenderer.enabled = false;
     }
 
 
-    private void FixedUpdate()
+    private void Update()
     {
-        cooldownTimer -= Time.deltaTime;
-
         //Foot Velocity
         Vector3 velocity = (transform.position - lastPosition) / Time.deltaTime;
 
         lastPosition = transform.position;
-
-        float verticalVelocity =
-            Mathf.Abs(velocity.y);
-
-        //Foot is planted stably
-        //bool stablePlant = verticalVelocity < plantVelocityThreshold;
 
 
         //Set up ray cast variables
         Vector3 rayDirection = Vector3.down;
         RaycastHit footHit;
         Vector3 footOrigin = transform.position;
-        float footHitMaxDistance = 2f;
 
         RaycastHit toeHit;
         Vector3 toeOrigin = toe.transform.position;
-        float toeHitMaxDistance = 1f;
 
         bool hitSnow = false;
         if (Physics.Raycast(footOrigin, rayDirection, out footHit, footHitMaxDistance, snowLayer) && Physics.Raycast(toeOrigin, rayDirection, out toeHit, toeHitMaxDistance, snowLayer))
         {
-            if (toeHit.distance < .25f && footHit.distance < 1.52f)
+            if (toeHit.distance < toeRealMaxDistance && footHit.distance < footRealMaxDistance)
             {
                 hitSnow = true;
             }
-
-            SnowFootPrintManager.Instance.AddFootprint(
-               footprintQuad.position,
-               footprintQuad.localScale,
-               footprintQuad.rotation
-           );
         }
 
-        if (hitSnow && !planted && cooldownTimer <= 0f)
+        if ((hitSnow && !planted)|| (velocity.magnitude == 0 && prevVelocityMagnitude != 0))
         {
             planted = true;
-            
 
-            //cooldownTimer = stampCooldown;
+            Vector3 slopeForward = Vector3.ProjectOnPlane(footprintQuad.transform.forward, footHit.normal);
+            Quaternion targetRot = Quaternion.FromToRotation(-footprintQuad.up, footHit.normal) * footprintQuad.rotation;
 
-            //footprintRenderer.enabled = true;
+            Vector3 newFootStampPos = new Vector3(footprintQuad.position.x, footprintQuad.position.y+.4f, footprintQuad.position.z);
 
-            
             SnowFootPrintManager.Instance.AddFootprint(
-                footprintQuad.position,
+                newFootStampPos,
                 footprintQuad.localScale,
-                footprintQuad.rotation
+                targetRot
             );
+
+            
+        //SnowFootPrintManager.Instance.AddFootprint(
+            //footprintQuad.position,
+            //footprintQuad.localScale,
+            //footprintQuad.rotation
+        //);
         }
+
 
         // FOOT LIFTED
         if (!hitSnow)
         {
             planted = false;
-            //footprintRenderer.enabled = false;
         }
+
+        prevVelocityMagnitude = velocity.magnitude;
+        //print(velocity.magnitude);
     }
 }
  

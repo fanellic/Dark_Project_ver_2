@@ -118,6 +118,7 @@ public class FootCorrector : MonoBehaviour
 
     private void pleaseFootCorrector(bool isGrounded, Vector2 movementVector)
     {
+        
         //Set up ray cast variables
         Vector3 leftRayDirection = Vector3.down;
         Vector3 rightRayDirection = Vector3.down;
@@ -141,7 +142,7 @@ public class FootCorrector : MonoBehaviour
             //Skirt Targeting needs this
             leftFootHitNormalRef = leftFootHit.normal;
             rightFootHitNormalRef = rightFootHit.normal;
-
+            print("hello");
 
             if (jennyAnimator.GetFloat("Speed") != 0)
             {

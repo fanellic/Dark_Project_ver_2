@@ -182,12 +182,7 @@ public class SnowFootPrintManager : MonoBehaviour
 
                     quad.SetActive(true);
 
-                    // TRANSFORM
-                    quad.transform.position = fp.position;
-
-                    quad.transform.rotation = fp.rotation;
-
-                    quad.transform.localScale = fp.scale;
+                    
 
                     // FOOTPRINT AGE
                     float age = Time.time - fp.createTime;
@@ -195,6 +190,13 @@ public class SnowFootPrintManager : MonoBehaviour
                     float fade = Mathf.Clamp01(1f - age / footprintLifetime);
 
                     fade *= fp.strength;
+
+                    // TRANSFORM
+                    quad.transform.position = new Vector3(fp.position.x, fp.position.y - age *.01f, fp.position.z);//fp.position;
+
+                    quad.transform.rotation = fp.rotation;
+
+                    quad.transform.localScale = fp.scale;
 
                     // APPLY COLOR
                     MeshRenderer renderer = quad.GetComponent<MeshRenderer>();
