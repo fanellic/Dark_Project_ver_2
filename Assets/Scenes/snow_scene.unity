@@ -1897,7 +1897,7 @@ Transform:
   m_GameObject: {fileID: 239347451}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.00039330323, z: -0, w: -0.99999994}
-  m_LocalPosition: {x: 127.44, y: 311, z: 12.55}
+  m_LocalPosition: {x: 144.15, y: 0.082, z: 12.56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -7702,7 +7702,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72898e62e72617c429aec7c177df601e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  snowMaterial: {fileID: 2100000, guid: 7c9037e596b49b54eadd62bd037cdc00, type: 2}
+  snowMaterial: {fileID: 2100000, guid: 431281fc23868874bbf7e2abf1129136, type: 2}
   snowMaskCamera: {fileID: 4219373580743148129}
 --- !u!114 &634554257
 MonoBehaviour:
@@ -7717,8 +7717,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 239347456}
-  gridSnapSize: 1
-  meshHeightOffset: 0.2
+  gridSnapSize: 0
+  meshHeightOffset: 0
   terrain: {fileID: 0}
 --- !u!1 &640704026
 GameObject:
@@ -14809,15 +14809,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e697babe524f1942977238df9adb1c9, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 127.24701
+      value: 144.15
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e697babe524f1942977238df9adb1c9, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 311
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e697babe524f1942977238df9adb1c9, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 12.684001
+      value: 12.56
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9e697babe524f1942977238df9adb1c9, type: 3}
       propertyPath: m_LocalRotation.w
@@ -18284,7 +18284,7 @@ Transform:
   m_GameObject: {fileID: 1627904080}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.19612, y: 77.1, z: 173.5}
+  m_LocalPosition: {x: 144.15, y: 77.1, z: 173.5}
   m_LocalScale: {x: 219.2342, y: 163.1638, z: 59.05776}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25713,7 +25713,7 @@ Transform:
   m_GameObject: {fileID: 7071274471954632660}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: 0.00552, y: 2.649, z: -0.10385}
+  m_LocalPosition: {x: 144.15, y: 0.082, z: 12.56}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -67,8 +67,8 @@ Material:
     - _NoiseScale: 0.81
     - _QueueControl: 0
     - _QueueOffset: 0
-    - _SnowDepth: -0.45
-    - _SnowTop: 0.47
+    - _SnowDepth: 0
+    - _SnowTop: 0.66
     - _SparkleFresnelPower: 44.73
     - _SparkleNoiseRotationSpeed: 5
     - _SparkleOffset: 0.64
@@ -77,7 +77,7 @@ Material:
     m_Colors:
     - _Color: {r: 0, g: 0, b: 0, a: 1}
     - _FootprintColor: {r: 0, g: 0.3149039, b: 0.8490566, a: 1}
-    - _SnowCenter: {r: 146.50989, g: 0.37499988, b: 15.47286, a: 0}
+    - _SnowCenter: {r: 146.33035, g: 0.014999852, b: 12.644478, a: 0}
     - _SnowColor: {r: 0.56781775, g: 0.82823074, b: 0.8301887, a: 1}
     - _SnowColorBottom: {r: 0.514151, g: 0.673045, b: 1, a: 1}
     - _SnowColorTop: {r: 1, g: 1, b: 1, a: 1}

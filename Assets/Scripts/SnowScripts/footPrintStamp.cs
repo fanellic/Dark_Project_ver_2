@@ -34,6 +34,8 @@ public class footPrintStamp : MonoBehaviour
     public float footRealMaxDistance = .05f;
     public float toeRealMaxDistance = .025f;
 
+    public float velocityCheck = .001f;
+
     public JennyController jennyController;
 
     void Start()
@@ -70,7 +72,7 @@ public class footPrintStamp : MonoBehaviour
             }
         }
 
-        if ((hitSnow && !planted)|| (velocity.magnitude == 0 && prevVelocityMagnitude != 0))
+        if ((hitSnow && !planted)|| (velocity.magnitude == velocityCheck && prevVelocityMagnitude != velocityCheck))
         {
             planted = true;
 
