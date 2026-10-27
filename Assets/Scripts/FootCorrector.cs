@@ -141,7 +141,11 @@ public class FootCorrector : MonoBehaviour
             //Skirt Targeting needs this
             leftFootHitNormalRef = leftFootHit.normal;
             rightFootHitNormalRef = rightFootHit.normal;
+<<<<<<< Updated upstream
 
+=======
+            //print("hello");
+>>>>>>> Stashed changes
 
             if (jennyAnimator.GetFloat("Speed") != 0)
             {
