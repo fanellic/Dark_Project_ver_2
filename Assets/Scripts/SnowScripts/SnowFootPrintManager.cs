@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static SnowFootPrintManager;
@@ -7,8 +8,18 @@ public class SnowFootPrintManager : MonoBehaviour
 {
     public static SnowFootPrintManager Instance;
 
+    public float fadeMultiplier = 1f;
+
+    public float clamp1 = 7f;
+
+    public float clamp2 = 18f;
+
+    public float print_fade = 2f;
+
+    public Transform Jenny;
+
     [Header("References")]
-    public Transform localSnowMesh;
+    public Transform snowCameraFocus;
 
     [Header("Footprint Rendering")]
     public GameObject footprintPrefab;
@@ -87,9 +98,7 @@ public class SnowFootPrintManager : MonoBehaviour
 
         data.createTime = Time.time;
 
-        data.strength = 1f;
 
-        //footprints.Add(data);
 
         //locate chunk
         Vector2Int coord = GetChunkCoord(pos);
@@ -142,7 +151,7 @@ public class SnowFootPrintManager : MonoBehaviour
             quad.SetActive(false);
         }
 
-        Vector3 center = localSnowMesh.position;
+        Vector3 center = snowCameraFocus.position;
         float radius = localRadius;
 
         int chunkRadius = Mathf.CeilToInt(radius / chunkSize);
@@ -174,9 +183,23 @@ public class SnowFootPrintManager : MonoBehaviour
 
                     float dist = Vector3.Distance(center, fp.position);
 
+                    float distJen = Vector3.Distance(Jenny.position, fp.position);
+
                     // OUTSIDE LOCAL RADIUS
                     if (dist > radius)
                         continue;
+                    float border_blur = 1f;
+                    
+
+                    if (dist > print_fade)
+                    {
+                        border_blur = Mathf.Clamp01(Mathf.InverseLerp(clamp1, clamp2, distJen));
+                        print(distJen);
+                    }
+
+
+
+
 
                     GameObject quad = activeQuads[activeIndex];
 
@@ -187,9 +210,11 @@ public class SnowFootPrintManager : MonoBehaviour
                     // FOOTPRINT AGE
                     float age = Time.time - fp.createTime;
 
-                    float fade = Mathf.Clamp01(1f - age / footprintLifetime);
+                    float age_fade = Mathf.Clamp01(1f - age / footprintLifetime);
 
-                    fade *= fp.strength;
+                    float fade = Mathf.Min(border_blur,age_fade);
+
+                    //fade *= fp.strength;
 
                     // TRANSFORM
                     quad.transform.position = new Vector3(fp.position.x, fp.position.y - age *.01f, fp.position.z);//fp.position;
@@ -215,6 +240,22 @@ public class SnowFootPrintManager : MonoBehaviour
         }
     }
 
+    public bool IsTargetInFront(Vector3 centerPosition, Vector3 centerForward, Vector3 targetPosition)
+    {
+        Vector3 directionToTarget = targetPosition - centerPosition;
+        float dotProduct = Vector3.Dot(centerForward, directionToTarget);
+        return dotProduct > 0;
+    }
+
+    public bool IsTargetInFrontOfLine(Vector3 centerPosition, Vector3 centerForward, Vector3 targetPosition)
+    {
+        Vector2 vectorPQ = targetPosition - centerPosition;
+
+        float dotResult = Vector2.Dot(vectorPQ, centerForward);
+
+        return(dotResult > 0);
+    }
+
     Vector2Int GetChunkCoord(
         Vector3 pos
     )
@@ -229,5 +270,76 @@ public class SnowFootPrintManager : MonoBehaviour
             )
         );
     }
+
+
+
+
+
+
+
+
+
+
+
+
+    private void OnDrawGizmos()
+    {
+        // 1. VISUALIZE ACTIVE CHUNKS (Green boxes for chunks that currently exist in the dictionary)
+        if (chunks != null && chunks.Count > 0)
+        {
+            Gizmos.color = Color.green;
+            foreach (var pair in chunks)
+            {
+                Vector2Int coord = pair.Key;
+
+                // Calculate the world space center of the 2D chunk layout
+                // Since your chunks are defined by (X, Z) coordinates, we assume a ground height or project it at the manager's Y level
+                float worldX = (coord.x * chunkSize) + (chunkSize / 2f);
+                float worldZ = (coord.y * chunkSize) + (chunkSize / 2f);
+                float worldY = transform.position.y; // Using manager height as a reference flat plane
+
+                // A visual flat box indicating chunk boundaries
+                Vector3 chunkCenter = new Vector3(worldX, worldY, worldZ);
+                Vector3 chunkSize3D = new Vector3(chunkSize, 0.5f, chunkSize); // Thin height box for layout visualization
+
+                Gizmos.DrawWireCube(chunkCenter, chunkSize3D);
+            }
+        }
+
+        // 2. VISUALIZE SEARCH RADIUS (Yellow outline around your player/camera focus point)
+        if (snowCameraFocus != null)
+        {
+            Gizmos.color = Color.yellow;
+
+            // Draw the flat detection radius circle
+            DrawGizmoCircle(snowCameraFocus.position, localRadius);
+
+            // Highlight the exact center chunk the camera focus is currently resting inside
+            Vector2Int centerCoord = GetChunkCoord(snowCameraFocus.position);
+            float cX = (centerCoord.x * chunkSize) + (chunkSize / 2f);
+            float cZ = (centerCoord.y * chunkSize) + (chunkSize / 2f);
+
+            Gizmos.color = Color.cyan;
+            Gizmos.DrawWireCube(new Vector3(cX, snowCameraFocus.position.y, cZ), new Vector3(chunkSize, 0.2f, chunkSize));
+        }
+    }
+
+    // Helper method to draw a flat circular wireframe in 3D space
+    private void DrawGizmoCircle(Vector3 center, float radius)
+    {
+        int segments = 32;
+        float angleStep = 360f / segments;
+        Vector3 lastPoint = center + new Vector3(radius, 0, 0);
+
+        for (int i = 1; i <= segments; i++)
+        {
+            float rad = Mathf.Deg2Rad * (i * angleStep);
+            Vector3 nextPoint = center + new Vector3(Mathf.Cos(rad) * radius, 0, Mathf.Sin(rad) * radius);
+            Gizmos.DrawLine(lastPoint, nextPoint);
+            lastPoint = nextPoint;
+        }
+    }
+
+
 
 }
