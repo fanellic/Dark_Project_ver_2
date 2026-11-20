@@ -47,7 +47,7 @@ public class FootCorrector : MonoBehaviour
     public LayerMask layerMask;
     [Range(0f, 7f)]
     public float groundAdditive = 4.0f;
-    [Range(0f, 1f)]
+    [Range(0f, 2f)]
     public float maxDistanceTester = 1.0f;
     public JennyController jennyController;
     public Animator jennyAnimator;

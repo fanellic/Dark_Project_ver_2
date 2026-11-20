@@ -81,7 +81,7 @@ Material:
     - _Slope_Sparkle_Crawl: 23.6
     - _Slope_Sparkle_Opacity: 0.87
     - _SnowDepth: 0
-    - _SnowTop: 0.33
+    - _SnowTop: 0.2
     - _SparkleFresnelPower: 44.73
     - _SparkleNoiseRotationSpeed: 5
     - _SparkleOffset: 0.64
@@ -95,7 +95,7 @@ Material:
     - _Debrain_Color: {r: 0.8254717, g: 0.88780326, b: 1, a: 1}
     - _FootprintColor: {r: 0, g: 0.3149039, b: 0.8490566, a: 1}
     - _Slope_Sparkle_Power: {r: 1.4980392, g: 1.4980392, b: 1.4980392, a: 1}
-    - _SnowCenter: {r: 176.65337, g: 3.9317522, b: -36.440075, a: 0}
+    - _SnowCenter: {r: 149.87418, g: 19.751776, b: -20.634584, a: 0}
     - _SnowColor: {r: 0.56781775, g: 0.82823074, b: 0.8301887, a: 1}
     - _SnowColorBottom: {r: 0.6367924, g: 0.7677854, b: 1, a: 1}
     - _SnowColorTop: {r: 0.9858491, g: 0.99972, b: 1, a: 1}

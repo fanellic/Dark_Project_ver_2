@@ -1324,18 +1324,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 564ec562adfce1a4d9f12d5a65c03a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pushCooldownTimer: 0.15
+  moveStepDistance: 1.3
   footprintRenderer: {fileID: 823247254}
   footprintQuad: {fileID: 823247253}
+  JennyAnimator: {fileID: 239347454}
   snowLayer:
     serializedVersion: 2
     m_Bits: 768
   toe: {fileID: 647359280}
   footHitMaxDistance: 0.2
-  toeHitMaxDistance: 0.1
-  footRealMaxDistance: 0.16
-  toeRealMaxDistance: 0.08
-  velocityCheck: 0.001
-  jennyController: {fileID: 0}
+  toeHitMaxDistance: 0.06
 --- !u!1 &153221325
 GameObject:
   m_ObjectHideFlags: 0
@@ -2143,7 +2142,7 @@ MonoBehaviour:
   cameraViewY: -1
   cameraViewX: -1
   MovementSpeed: 2
-  groundSphereCheck: 0.045
+  groundSphereCheck: 0.07
 --- !u!114 &239347453
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2223,8 +2222,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 239347451}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.7250378, z: -0, w: -0.6887091}
-  m_LocalPosition: {x: 176.94, y: 11.244, z: -43.22}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 157.87, y: 9.87, z: -24.79}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2243,7 +2242,7 @@ Transform:
   - {fileID: 1993660034}
   - {fileID: 1562735742}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 92.944, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &239701567
 GameObject:
   m_ObjectHideFlags: 0
@@ -15252,9 +15251,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   fadeMultiplier: 1.1
-  clamp1: 21
-  clamp2: 13
-  print_fade: 9
+  clamp1: 21.3
+  clamp2: 10.85
+  print_fade: 8.32
   Jenny: {fileID: 239347456}
   snowCameraFocus: {fileID: 2067688403}
   footprintPrefab: {fileID: 6436747669411235883, guid: 63130cf0d9883eb47ba3a19f3412c69b, type: 3}
@@ -29905,18 +29904,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 564ec562adfce1a4d9f12d5a65c03a70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pushCooldownTimer: 0.15
+  moveStepDistance: 1.3
   footprintRenderer: {fileID: 846559455}
   footprintQuad: {fileID: 846559454}
+  JennyAnimator: {fileID: 239347454}
   snowLayer:
     serializedVersion: 2
     m_Bits: 768
   toe: {fileID: 64944748}
   footHitMaxDistance: 0.2
-  toeHitMaxDistance: 0.1
-  footRealMaxDistance: 0.16
-  toeRealMaxDistance: 0.08
-  velocityCheck: 0.001
-  jennyController: {fileID: 0}
+  toeHitMaxDistance: 0.06
 --- !u!1 &2064362158
 GameObject:
   m_ObjectHideFlags: 0

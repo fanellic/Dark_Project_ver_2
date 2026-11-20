@@ -35,8 +35,8 @@ public class SnowFootPrintManager : MonoBehaviour
     //List<footPrintData> footprints = new List<footPrintData>();
 
     //Chunk Storage
-    Dictionary<Vector2Int,List<footPrintData>>
-    chunks = new Dictionary< Vector2Int,List<footPrintData>>();
+    Dictionary<Vector2Int, List<footPrintData>>
+    chunks = new Dictionary<Vector2Int, List<footPrintData>>();
 
     //Active Quads
     List<GameObject> activeQuads = new List<GameObject>();
@@ -77,16 +77,15 @@ public class SnowFootPrintManager : MonoBehaviour
             activeQuads.Add(quad);
         }
 
-        InvokeRepeating(nameof(CleanupOldFootprints),1f,1f);
+        InvokeRepeating(nameof(CleanupOldFootprints), 1f, 1f);
     }
 
     void Update()
     {
-        //CleanupOldFootprints();
         DrawNearbyFootprints();
     }
 
-    public void AddFootprint(Vector3 pos, Vector3 scale, Quaternion rot)
+    public footPrintData AddFootprint(Vector3 pos, Vector3 scale, Quaternion rot)
     {
         footPrintData data = new footPrintData();
 
@@ -110,6 +109,44 @@ public class SnowFootPrintManager : MonoBehaviour
         }
 
         chunks[coord].Add(data);
+        return data;
+    }
+
+    void checkAndDeleteOldestIfNeeded()
+    {
+            float oldestTime = float.MaxValue;
+            Vector2Int targetChunkKey = Vector2Int.zero;
+            bool footprintFound = false;
+
+            // STEP 1: Find the absolute oldest footprint across all chunks
+            foreach (var pair in chunks)
+            {
+                List<footPrintData> chunk = pair.Value;
+
+                // Since chunks are chronologically ordered, index 0 is always the oldest in that chunk
+                if (chunk.Count > 0)
+                {
+                    if (chunk[0].createTime < oldestTime)
+                    {
+                        oldestTime = chunk[0].createTime;
+                        targetChunkKey = pair.Key;
+                        footprintFound = true;
+                    }
+                }
+            }
+
+            // STEP 2: Delete the oldest footprint and clean up empty chunks
+            if (footprintFound)
+            {
+                // Remove the oldest element from the target chunk
+                chunks[targetChunkKey].RemoveAt(0);
+
+                // Check if that specific chunk is now empty and remove it
+                if (chunks[targetChunkKey].Count == 0)
+                {
+                    chunks.Remove(targetChunkKey);
+                }
+            }
     }
 
     void CleanupOldFootprints()
@@ -122,7 +159,7 @@ public class SnowFootPrintManager : MonoBehaviour
 
         foreach (var pair in chunks)
         {
-            List<footPrintData> chunk =pair.Value;
+            List<footPrintData> chunk = pair.Value;
 
             while (chunk.Count > 0 && currentTime - chunk[0].createTime > footprintLifetime)
             {
@@ -165,7 +202,7 @@ public class SnowFootPrintManager : MonoBehaviour
         {
             for (int z = -chunkRadius; z <= chunkRadius; z++)
             {
-                Vector2Int coord = new Vector2Int(centerChunk.x + x,centerChunk.y + z );
+                Vector2Int coord = new Vector2Int(centerChunk.x + x, centerChunk.y + z);
 
                 // CHUNK DOESN'T EXIST
                 if (!chunks.ContainsKey(coord))
@@ -189,35 +226,29 @@ public class SnowFootPrintManager : MonoBehaviour
                     if (dist > radius)
                         continue;
                     float border_blur = 1f;
-                    
+
 
                     if (dist > print_fade)
                     {
                         border_blur = Mathf.Clamp01(Mathf.InverseLerp(clamp1, clamp2, distJen));
-                        print(distJen);
                     }
-
-
-
-
 
                     GameObject quad = activeQuads[activeIndex];
 
                     quad.SetActive(true);
 
-                    
 
                     // FOOTPRINT AGE
                     float age = Time.time - fp.createTime;
 
                     float age_fade = Mathf.Clamp01(1f - age / footprintLifetime);
 
-                    float fade = Mathf.Min(border_blur,age_fade);
+                    float fade = Mathf.Min(border_blur, age_fade);
 
                     //fade *= fp.strength;
 
                     // TRANSFORM
-                    quad.transform.position = new Vector3(fp.position.x, fp.position.y - age *.01f, fp.position.z);//fp.position;
+                    quad.transform.position = new Vector3(fp.position.x, fp.position.y - age * .01f, fp.position.z);//fp.position;
 
                     quad.transform.rotation = fp.rotation;
 
@@ -253,91 +284,12 @@ public class SnowFootPrintManager : MonoBehaviour
 
         float dotResult = Vector2.Dot(vectorPQ, centerForward);
 
-        return(dotResult > 0);
+        return (dotResult > 0);
     }
 
-    Vector2Int GetChunkCoord(
-        Vector3 pos
-    )
+    Vector2Int GetChunkCoord(Vector3 pos)
     {
-        return new Vector2Int(
-            Mathf.FloorToInt(
-                pos.x / chunkSize
-            ),
-
-            Mathf.FloorToInt(
-                pos.z / chunkSize
-            )
-        );
-    }
-
-
-
-
-
-
-
-
-
-
-
-
-    private void OnDrawGizmos()
-    {
-        // 1. VISUALIZE ACTIVE CHUNKS (Green boxes for chunks that currently exist in the dictionary)
-        if (chunks != null && chunks.Count > 0)
-        {
-            Gizmos.color = Color.green;
-            foreach (var pair in chunks)
-            {
-                Vector2Int coord = pair.Key;
-
-                // Calculate the world space center of the 2D chunk layout
-                // Since your chunks are defined by (X, Z) coordinates, we assume a ground height or project it at the manager's Y level
-                float worldX = (coord.x * chunkSize) + (chunkSize / 2f);
-                float worldZ = (coord.y * chunkSize) + (chunkSize / 2f);
-                float worldY = transform.position.y; // Using manager height as a reference flat plane
-
-                // A visual flat box indicating chunk boundaries
-                Vector3 chunkCenter = new Vector3(worldX, worldY, worldZ);
-                Vector3 chunkSize3D = new Vector3(chunkSize, 0.5f, chunkSize); // Thin height box for layout visualization
-
-                Gizmos.DrawWireCube(chunkCenter, chunkSize3D);
-            }
-        }
-
-        // 2. VISUALIZE SEARCH RADIUS (Yellow outline around your player/camera focus point)
-        if (snowCameraFocus != null)
-        {
-            Gizmos.color = Color.yellow;
-
-            // Draw the flat detection radius circle
-            DrawGizmoCircle(snowCameraFocus.position, localRadius);
-
-            // Highlight the exact center chunk the camera focus is currently resting inside
-            Vector2Int centerCoord = GetChunkCoord(snowCameraFocus.position);
-            float cX = (centerCoord.x * chunkSize) + (chunkSize / 2f);
-            float cZ = (centerCoord.y * chunkSize) + (chunkSize / 2f);
-
-            Gizmos.color = Color.cyan;
-            Gizmos.DrawWireCube(new Vector3(cX, snowCameraFocus.position.y, cZ), new Vector3(chunkSize, 0.2f, chunkSize));
-        }
-    }
-
-    // Helper method to draw a flat circular wireframe in 3D space
-    private void DrawGizmoCircle(Vector3 center, float radius)
-    {
-        int segments = 32;
-        float angleStep = 360f / segments;
-        Vector3 lastPoint = center + new Vector3(radius, 0, 0);
-
-        for (int i = 1; i <= segments; i++)
-        {
-            float rad = Mathf.Deg2Rad * (i * angleStep);
-            Vector3 nextPoint = center + new Vector3(Mathf.Cos(rad) * radius, 0, Mathf.Sin(rad) * radius);
-            Gizmos.DrawLine(lastPoint, nextPoint);
-            lastPoint = nextPoint;
-        }
+        return new Vector2Int(Mathf.FloorToInt(pos.x / chunkSize), Mathf.FloorToInt(pos.z / chunkSize));
     }
 
 
