@@ -3869,8 +3869,8 @@
     "m_ObjectId": "083b6e308987448fb2568146d2c3665f",
     "m_Title": "Add Height Map to Object's Vertex points",
     "m_Position": {
-        "x": -3031.999755859375,
-        "y": -1579.9998779296875
+        "x": -3032.0,
+        "y": -1580.0
     }
 }
 
@@ -10176,7 +10176,7 @@
     "m_ObjectId": "60a6365cdcfd4778874b22b15ae5a3fb",
     "m_Title": "Take Render Texture and properly setup uv math to transfer to local mesh",
     "m_Position": {
-        "x": -6852.99951171875,
+        "x": -6853.0,
         "y": -47.0
     }
 }
@@ -10521,7 +10521,7 @@
     "m_ObjectId": "657b7aecdab84f52b48f8f16a8d9685c",
     "m_Title": "Masking the footprints and making them a different color",
     "m_Position": {
-        "x": -733.9999389648438,
+        "x": -734.0,
         "y": -265.0
     }
 }
@@ -13630,8 +13630,8 @@
     "m_ObjectId": "8e3fea2f3856496494f007740e453480",
     "m_Title": "footprint mask for sparkles",
     "m_Position": {
-        "x": -3316.999755859375,
-        "y": 1411.999755859375
+        "x": -3317.0,
+        "y": 1412.0
     }
 }
 
@@ -15201,7 +15201,7 @@
     "m_Title": "sparkles",
     "m_Position": {
         "x": -4908.0,
-        "y": 4691.99951171875
+        "y": 4692.0
     }
 }
 
@@ -15296,8 +15296,8 @@
     "m_ObjectId": "a5a4e451a72047b6a9733d25d440ba67",
     "m_Title": "Snow Texture with Footprints Texture with depth and height values clamped",
     "m_Position": {
-        "x": -4106.99951171875,
-        "y": -1554.9998779296875
+        "x": -4107.0,
+        "y": -1555.0
     }
 }
 
@@ -18921,8 +18921,8 @@
     "m_ObjectId": "d42f9d8a7ac244afad5ed72be1563972",
     "m_Title": "Snow Depth Mask for Parks",
     "m_Position": {
-        "x": -2091.999755859375,
-        "y": 1323.9998779296875
+        "x": -2092.0,
+        "y": 1324.0
     }
 }
 
@@ -19983,7 +19983,7 @@
     "m_ObjectId": "e1e39c1fdf3c4cdfbacd3c30efb523f5",
     "m_Title": "Smoothness Mask",
     "m_Position": {
-        "x": -2154.999755859375,
+        "x": -2155.0,
         "y": -83.0
     }
 }
@@ -21880,8 +21880,8 @@
     "m_ObjectId": "fb03be8d5d3d4e9f82048b02ec2217d4",
     "m_Title": "Snow Noise Texture",
     "m_Position": {
-        "x": -7259.99951171875,
-        "y": -3711.999755859375
+        "x": -7260.0,
+        "y": -3712.0
     }
 }
 

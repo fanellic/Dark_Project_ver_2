@@ -1955,7 +1955,7 @@
     "m_AlphaMode": 0,
     "m_RenderFace": 2,
     "m_AlphaClip": false,
-    "m_CastShadows": true,
+    "m_CastShadows": false,
     "m_ReceiveShadows": true,
     "m_DisableTint": false,
     "m_AdditionalMotionVectorMode": 0,
@@ -7866,10 +7866,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 273.0000305175781,
-            "y": 1166.9998779296875,
-            "width": 207.99996948242188,
-            "height": 433.0001220703125
+            "x": -13.999975204467774,
+            "y": 862.0,
+            "width": 208.00006103515626,
+            "height": 433.0
         }
     },
     "m_Slots": [
@@ -8584,7 +8584,7 @@
     "m_Title": "sparkles",
     "m_Position": {
         "x": -2777.0,
-        "y": 3444.0
+        "y": 3443.999755859375
     }
 }
 
