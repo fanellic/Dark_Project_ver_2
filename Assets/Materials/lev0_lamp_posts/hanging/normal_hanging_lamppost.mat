@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Shader Graphs_hanging_lamp_post_frozen
+  m_Name: normal_hanging_lamppost
   m_Shader: {fileID: -6465566751694194690, guid: e90fed27b774c2b4ca3c2af41ce5342f, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -24,6 +24,14 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Albedo_Transparency_Texture:
+        m_Texture: {fileID: 2800000, guid: 1dd6e9edf0f68884398b9413d6ae0829, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Emission_Texture:
+        m_Texture: {fileID: 2800000, guid: 104d7a9d34f9a3b499f2f0a2716c2dcd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_6e670aa5e3b34aa19ed989d8b1b361d2_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: 104d7a9d34f9a3b499f2f0a2716c2dcd, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -62,10 +70,11 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Alpha_Multiplier: 1.3
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _Lamp_Emission_Strength: {r: 3.0566037, g: 1.4340234, b: 0.7641509, a: 1}
+    - _Lamp_Emission_Strength: {r: 2.7375834, g: 1.332697, b: 1.0717896, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6216932578928176572

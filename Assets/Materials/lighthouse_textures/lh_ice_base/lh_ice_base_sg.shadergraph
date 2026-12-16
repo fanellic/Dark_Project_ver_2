@@ -1955,7 +1955,7 @@
     "m_AlphaMode": 0,
     "m_RenderFace": 2,
     "m_AlphaClip": false,
-    "m_CastShadows": false,
+    "m_CastShadows": true,
     "m_ReceiveShadows": true,
     "m_DisableTint": false,
     "m_AdditionalMotionVectorMode": 0,
@@ -8584,7 +8584,7 @@
     "m_Title": "sparkles",
     "m_Position": {
         "x": -2777.0,
-        "y": 3443.999755859375
+        "y": 3444.0
     }
 }
 

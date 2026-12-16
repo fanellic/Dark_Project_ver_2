@@ -66,11 +66,11 @@ Material:
     - _Debrain_Ends: 1
     - _Debrain_Starts: 54.3
     - _FootprintSatColor: 1.5
-    - _LOD0_Camera_Distance: 7.45
+    - _LOD0_Camera_Distance: 7
     - _LOD1_Camera_Distance: 20
     - _LOD2_Camera_Distance: 85.2
-    - _Multiplier_LOD0: 4
-    - _Multiplier_LOD1: 0.82
+    - _Multiplier_LOD0: 4.19
+    - _Multiplier_LOD1: 1
     - _Multiplier_LOD2: 0.5
     - _NoiseScale: 1
     - _Normal_Power: 1.09
@@ -81,28 +81,29 @@ Material:
     - _Slope_Sparkle_Crawl: 23.6
     - _Slope_Sparkle_Opacity: 0.87
     - _SnowDepth: 0
-    - _SnowTop: 0.2
+    - _SnowTop: 0.3
     - _SparkleFresnelPower: 44.73
-    - _SparkleNoiseRotationSpeed: 5
+    - _SparkleNoiseRotationSpeed: 1
     - _SparkleOffset: 0.64
     - _SparkleScale: 0
-    - _Sparkle_Amount: 0.77
+    - _Sparkle_Amount: 0.8
     - _Sparkle_HDR_Power: 2
     - _WorldSize: 40
     - _test: 52.6
     m_Colors:
+    - _Base_Snow_Emission: {r: 0, g: 0.010532862, b: 0.06670818, a: 1}
     - _Color: {r: 0, g: 0, b: 0, a: 1}
     - _Debrain_Color: {r: 0.8254717, g: 0.88780326, b: 1, a: 1}
     - _FootprintColor: {r: 0, g: 0.3149039, b: 0.8490566, a: 1}
-    - _Slope_Sparkle_Power: {r: 1.4980392, g: 1.4980392, b: 1.4980392, a: 1}
-    - _SnowCenter: {r: 149.87418, g: 19.751776, b: -20.634584, a: 0}
+    - _Slope_Sparkle_Power: {r: 1.7207954, g: 1.7207954, b: 1.7207954, a: 1}
+    - _SnowCenter: {r: 168.86885, g: 412.58054, b: -20.33413, a: 0}
     - _SnowColor: {r: 0.56781775, g: 0.82823074, b: 0.8301887, a: 1}
-    - _SnowColorBottom: {r: 0.6367924, g: 0.7677854, b: 1, a: 1}
+    - _SnowColorBottom: {r: 0.78653437, g: 0.8473307, b: 0.9528302, a: 1}
     - _SnowColorTop: {r: 0.9858491, g: 0.99972, b: 1, a: 1}
     - _Snow_Color_Top: {r: 1, g: 1, b: 1, a: 1}
     - _SparkleColor: {r: 1, g: 0, b: 0.12503338, a: 1}
-    - _SparkleFresnelColor: {r: 0, g: 0.016509429, b: 0.016509429, a: 1}
+    - _SparkleFresnelColor: {r: 0, g: 0.002960916, b: 0.015686275, a: 1}
     - _SparkleNoiseScale: {r: 0.5, g: 0.5, b: 0, a: 0}
-    - _Sparkle_Power_HDR: {r: 2.9960785, g: 2.9819458, b: 2.9819458, a: 1}
+    - _Sparkle_Power_HDR: {r: 0.26481843, g: 0.26481843, b: 0.26481843, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -104,9 +104,9 @@ Material:
     - _Sparkle_Noise_Scale: {r: 40, g: 10, b: 0, a: 0}
     - _Sparkle_Scale_Close: {r: 20, g: 20, b: 0, a: 0}
     - _Sparkle_Scale_Far: {r: 5, g: 5, b: 0, a: 0}
-    - _emission_color: {r: 2.1185474, g: 2.1185474, b: 2.1185474, a: 1}
+    - _emission_color: {r: 1.3041189, g: 1.3041189, b: 1.3041189, a: 1}
     - _emission_color_icicles: {r: 0.5052349, g: 0.7490196, b: 0.7076222, a: 1}
-    - _emission_color_sparkles: {r: 766.99615, g: 756.14246, b: 756.14246, a: 1}
+    - _emission_color_sparkles: {r: 5.9921575, g: 5.907363, b: 5.907363, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &2193867118212453536

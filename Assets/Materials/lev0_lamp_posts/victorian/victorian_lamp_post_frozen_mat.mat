@@ -24,12 +24,20 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
+    - _Albedo_Transparency_Texture:
+        m_Texture: {fileID: 2800000, guid: bcfa336c0cac73346961a3bfeadb5cc0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Emission_Texture:
+        m_Texture: {fileID: 2800000, guid: eef2284b667589545b273281a1438762, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_1e971d0c80b94e0d80f12ef318a8c461_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: eef2284b667589545b273281a1438762, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_3f62ce83c14140cea3299e83c113e5f1_Texture_1_Texture2D:
-        m_Texture: {fileID: 2800000, guid: 538f5dd1bcab95043a3c3fefeb1a98bd, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_56d2b1b3d052468ab1934b8eef904da9_Texture_1_Texture2D:
@@ -62,7 +70,7 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _Lamp_Emission_Strength: {r: 15.490523, g: 7.9785523, b: 3.7264934, a: 1}
+    - _Lamp_Emission_Strength: {r: 1.7411011, g: 1.437155, b: 1.2565494, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &5256476912325054363
